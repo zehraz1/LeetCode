@@ -1,0 +1,47 @@
+class Solution(object):
+    def reverseVowels(self, s):
+        """
+        :type s: str
+        :rtype: str
+
+        find all the vowels in the string and put into list
+
+        somehow reverse the order in the list and return back string
+        """
+
+        vowels = "aeiouAEIOU"
+        vowel_list = []
+        placeholder = []
+        index = 0
+
+        #"IceCream"
+        # 0256
+        for letter in s:
+            if (letter in vowels) and (index<len(s)):
+                vowel_list.append(letter)
+                placeholder.append(index)
+                
+            index += 1
+        
+        vowel_list.reverse()
+        
+        string  = []
+        for i in s:
+            string.append(i)
+
+        i = 0
+        for vowel in vowel_list:
+            j = placeholder[i]
+            string[j] = vowel
+            i+=1
+            
+        return "".join(string)
+            
+def main():
+    sol = Solution()
+    print(sol.reverseVowels("IceCreAm"))
+    
+if __name__ == "__main__":
+    main()
+             
+
