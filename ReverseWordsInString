@@ -1,0 +1,23 @@
+class Solution(object):
+    def reverseWords(self, s):
+        """
+        :type s: str
+        :rtype: str
+
+        1. get each word in a list without spaces -> Use split which
+           divides string into substrings and removes the whitespace
+        2. reverse the list
+        4. join the words in a string
+        """
+
+        words = s.split()
+        words.reverse()
+        return " ".join(words)
+
+
+def main():
+    sol = Solution()
+    print(sol.reverseWords("The  sky is blue"))
+
+if __name__ == "__main__":
+    main()
