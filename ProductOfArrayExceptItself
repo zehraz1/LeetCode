@@ -1,0 +1,52 @@
+class Solution(object):
+    def productExceptSelf(self, nums):
+        """
+        :type nums: List[int]
+        :rtype: List[int]
+
+        1. create a result array
+        2. create a prefix and postfix - starts at 1
+        3. for each number in the array,
+           assign the result array to the prefix
+           then update the prefix by multiplying it to th current num in the orig list
+        4. for each number in the array (going backwards this time)
+           assign the result array to the postfix 
+           then update postfix by multiplying it to the current number in the list
+        """
+
+
+        result = [1] * len(nums)
+        #print(result)
+
+        prefix = 1
+        postfix = 1
+
+        # iterating from start of array to end
+        for i in range(len(nums)):
+            result[i] = prefix
+            prefix *= nums[i]
+
+        #print(result) # the prefix for every num[i]
+        
+        # iterating from end of array to start
+        # range(start, stop, step) 
+        # -> starts at last index
+        # -> stops at the index before the first index (not included) 
+        # -> steps backwards by 1
+        # think of it similar to this: range(1, len(nums)) so you start
+        # at index 1 which is nums[1] and you end it at the last index
+        # len(nums) stops at last index, doesnt count last 
+        for i in range(len(nums) -1, -1, -1):
+            result[i] *= postfix
+            postfix *= nums[i]
+
+        #print(result) #final result
+
+        return result
+    
+def main():
+    sol = Solution()
+    print(sol.productExceptSelf([1,2,3,4]))
+
+if __name__ == "__main__":
+    main()
